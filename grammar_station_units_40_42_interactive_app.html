@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grammar Station | Units 40–42 比較表現マスター</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans JP -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans JP', sans-serif;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #ffffff;
+      box-shadow: 0 8px 20px -6px rgba(79, 70, 229, 0.55);
+      transform: translateY(-1px);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+    }
+    .word-chip {
+      transition: all 0.15s ease;
+    }
+    .word-chip:hover {
+      transform: translateY(-2px);
+    }
+    /* Custom scrollbar for horizontal tab bar on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-indigo-50 via-sky-50 to-fuchsia-50 text-slate-800 pb-16">
+
+  <!-- Toast Message Box (Replaces alert/confirm) -->
+  <div id="toast" class="fixed top-20 right-4 z-50 hidden max-w-sm rounded-2xl px-5 py-3 shadow-xl text-sm font-semibold text-white transition-all duration-300"></div>
+
+  <!-- Password Modal for Teacher Reset -->
+  <div id="resetModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-3xl bg-white p-6 shadow-2xl animate-pop">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-rose-100 text-rose-600 text-xl">🔒</div>
+        <div>
+          <h3 class="text-lg font-bold text-slate-800">Teacher Reset (先生用リセット)</h3>
+          <p class="text-xs text-slate-500">Enter the teacher password to clear the exam record and allow a retake.</p>
+        </div>
+      </div>
+      <input
+        id="teacherPasswordInput"
+        type="password"
+        placeholder="Enter password..."
+        class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-200"
+      />
+      <p id="resetErrorMsg" class="mt-2 hidden text-xs font-semibold text-rose-600">Incorrect password. Please try again.</p>
+      <div class="mt-5 flex justify-end gap-2">
+        <button onclick="closeResetModal()" class="rounded-xl bg-slate-100 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-200">
+          Cancel
+        </button>
+        <button onclick="confirmTeacherReset()" class="rounded-xl bg-rose-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md hover:bg-rose-700">
+          Reset Exam
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Header with Global Audio Speed Control -->
+  <header class="sticky top-0 z-40 border-b border-indigo-100 bg-white/90 backdrop-blur-md shadow-sm">
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+      <div class="flex items-center gap-3">
+        <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-500 text-white shadow-lg text-xl font-extrabold">
+          G
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-800">
+            Grammar Station <span class="text-indigo-600">Units 40–42</span>
+          </h1>
+          <p class="text-[11px] sm:text-xs font-medium text-slate-500">
+            ３学年 Advanced英語 ｜ 比較表現 (Comparatives, Superlatives & as...as)
+          </p>
+        </div>
+      </div>
+
+      <!-- Global Audio Speed Adjustment (0.5x to 1.5x) -->
+      <div class="flex items-center gap-2 rounded-2xl border border-indigo-100 bg-indigo-50/80 px-3 py-2">
+        <span class="text-xs font-bold text-indigo-700 whitespace-nowrap">🔊 Audio Speed:</span>
+        <input
+          id="audioSpeedSlider"
+          type="range"
+          min="0.5"
+          max="1.5"
+          step="0.1"
+          value="1.0"
+          class="w-24 sm:w-28 accent-indigo-600 cursor-pointer"
+        />
+        <span id="audioSpeedLabel" class="min-w-[2.6rem] rounded-lg bg-white px-2 py-0.5 text-center text-xs font-extrabold text-indigo-700 shadow-sm">
+          1.0x
+        </span>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="mx-auto max-w-6xl px-4 pb-3">
+      <div class="flex gap-2 overflow-x-auto no-scrollbar py-0.5">
+        <button data-tab="unit40" class="tab-btn active whitespace-nowrap rounded-2xl bg-slate-100 px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-700 transition hover:bg-indigo-100">
+          📘 Unit 40: 比較(1)
+        </button>
+        <button data-tab="unit41" class="tab-btn whitespace-nowrap rounded-2xl bg-slate-100 px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-700 transition hover:bg-indigo-100">
+          📗 Unit 41: 比較(2)
+        </button>
+        <button data-tab="unit42" class="tab-btn whitespace-nowrap rounded-2xl bg-slate-100 px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-700 transition hover:bg-indigo-100">
+          📙 Unit 42: 比較(3)
+        </button>
+        <button data-tab="game" class="tab-btn whitespace-nowrap rounded-2xl bg-slate-100 px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-700 transition hover:bg-amber-100">
+          🎮 Adjective Game Lab
+        </button>
+        <button data-tab="exam" class="tab-btn whitespace-nowrap rounded-2xl bg-slate-100 px-4 py-2.5 text-xs sm:text-sm font-bold text-slate-700 transition hover:bg-rose-100">
+          📝 Online Exam (100pts)
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="mx-auto max-w-6xl px-4 pt-6 space-y-6">
+
+    <!-- ==================== UNIT 40 TAB ==================== -->
+    <section id="tab-unit40" class="tab-panel space-y-6 animate-pop"></section>
+
+    <!-- ==================== UNIT 41 TAB ==================== -->
+    <section id="tab-unit41" class="tab-panel hidden space-y-6 animate-pop"></section>
+
+    <!-- ==================== UNIT 42 TAB ==================== -->
+    <section id="tab-unit42" class="tab-panel hidden space-y-6 animate-pop"></section>
+
+    <!-- ==================== GAMIFIED ADJECTIVE LAB TAB ==================== -->
+    <section id="tab-game" class="tab-panel hidden space-y-6 animate-pop">
+      <div class="rounded-3xl bg-gradient-to-r from-amber-500 via-orange-500 to-pink-500 p-6 sm:p-8 text-white shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="inline-block rounded-full bg-white/20 px-3 py-1 text-xs font-bold uppercase tracking-wider">Gamified Study Zone</span>
+            <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold">Adjective Forms Master Lab 🎮</h2>
+            <p class="mt-1 text-sm text-amber-50">
+              原級 (Positive) ・ 比較級 (Comparative) ・ 最上級 (Superlative) をカードとクイズで楽しくマスターしよう！
+            </p>
+          </div>
+          <div class="flex gap-3">
+            <div class="rounded-2xl bg-white/20 px-4 py-2 text-center backdrop-blur-sm">
+              <div class="text-xs font-semibold text-amber-100">SCORE</div>
+              <div id="gameScore" class="text-2xl font-extrabold">0</div>
+            </div>
+            <div class="rounded-2xl bg-white/20 px-4 py-2 text-center backdrop-blur-sm">
+              <div class="text-xs font-semibold text-amber-100">STREAK 🔥</div>
+              <div id="gameStreak" class="text-2xl font-extrabold">0</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mode Selector -->
+      <div class="flex flex-wrap gap-2">
+        <button id="btnModeQuiz" onclick="switchGameMode('quiz')" class="rounded-2xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white shadow-md">
+          ⚡ Speed Quiz (クイズ)
+        </button>
+        <button id="btnModeCards" onclick="switchGameMode('cards')" class="rounded-2xl bg-white px-5 py-2.5 text-sm font-bold text-slate-700 shadow-sm hover:bg-indigo-50">
+          🗂️ Interactive Flashcards (単語カード)
+        </button>
+        <button id="btnModeRules" onclick="switchGameMode('rules')" class="rounded-2xl bg-white px-5 py-2.5 text-sm font-bold text-slate-700 shadow-sm hover:bg-indigo-50">
+          📏 Spelling Rules Chart (変化ルール表)
+        </button>
+      </div>
+
+      <!-- Quiz Container -->
+      <div id="gameQuizView" class="glass-card rounded-3xl border border-amber-100 p-6 shadow-lg">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <span class="rounded-full bg-amber-100 px-3 py-1 text-xs font-bold text-amber-800" id="quizRuleBadge">Rule</span>
+          <button onclick="nextGameQuestion()" class="rounded-xl bg-slate-100 px-3 py-1.5 text-xs font-bold text-slate-600 hover:bg-slate-200">
+            Skip / Next ➔
+          </button>
+        </div>
+        <div class="text-center py-4">
+          <p class="text-sm font-semibold text-slate-500" id="quizPromptText">Choose the correct form!</p>
+          <div class="mt-2 flex items-center justify-center gap-3">
+            <h3 id="quizBaseWord" class="text-4xl sm:text-5xl font-extrabold text-indigo-700">tall</h3>
+            <button onclick="speakCurrentGameWord()" class="rounded-full bg-indigo-100 p-3 text-indigo-700 hover:bg-indigo-200 transition" title="Listen">
+              🔊
+            </button>
+          </div>
+          <p id="quizJapanese" class="mt-2 text-sm text-slate-500">背が高い</p>
+        </div>
+        <div id="quizOptions" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4 max-w-2xl mx-auto"></div>
+        <div id="quizFeedback" class="mt-4 hidden rounded-2xl p-4 text-center text-sm font-bold"></div>
+      </div>
+
+      <!-- Flashcards Container -->
+      <div id="gameCardsView" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <!-- Rules Chart Container -->
+      <div id="gameRulesView" class="hidden glass-card rounded-3xl border border-indigo-100 p-6 shadow-lg overflow-x-auto">
+        <h3 class="text-lg font-extrabold text-indigo-800 mb-3">形容詞・副詞の比較級／最上級の作り方 (From Slides)</h3>
+        <table class="w-full text-left text-sm border-collapse min-w-[600px]">
+          <thead>
+            <tr class="bg-indigo-600 text-white">
+              <th class="rounded-tl-xl p-3">ルール (Rule)</th>
+              <th class="p-3">原級 (Positive)</th>
+              <th class="p-3">比較級 (Comparative)</th>
+              <th class="rounded-tr-xl p-3">最上級 (Superlative)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-indigo-100">
+            <tr class="hover:bg-indigo-50/60">
+              <td class="p-3 font-semibold">基本: +er / +est</td>
+              <td class="p-3">tall, light, neat</td>
+              <td class="p-3 font-bold text-indigo-700">taller, lighter, neater</td>
+              <td class="p-3 font-bold text-fuchsia-700">tallest, lightest, neatest</td>
+            </tr>
+            <tr class="hover:bg-indigo-50/60">
+              <td class="p-3 font-semibold">語尾が「e」: +r / +st</td>
+              <td class="p-3">wide, fine, large</td>
+              <td class="p-3 font-bold text-indigo-700">wider, finer, larger</td>
+              <td class="p-3 font-bold text-fuchsia-700">widest, finest, largest</td>
+            </tr>
+            <tr class="hover:bg-indigo-50/60">
+              <td class="p-3 font-semibold">短母音＋子音: 子音を重ねて +er / +est</td>
+              <td class="p-3">hot, big, fat</td>
+              <td class="p-3 font-bold text-indigo-700">hotter, bigger, fatter</td>
+              <td class="p-3 font-bold text-fuchsia-700">hottest, biggest, fattest</td>
+            </tr>
+            <tr class="hover:bg-indigo-50/60">
+              <td class="p-3 font-semibold">語尾が「y」: yをiにして +er / +est</td>
+              <td class="p-3">happy, silly, early</td>
+              <td class="p-3 font-bold text-indigo-700">happier, sillier, earlier</td>
+              <td class="p-3 font-bold text-fuchsia-700">happiest, silliest, earliest</td>
+            </tr>
+            <tr class="hover:bg-indigo-50/60">
+              <td class="p-3 font-semibold">2音節以上の長い語 / -ly副詞</td>
+              <td class="p-3">interesting, beautiful, carefully</td>
+              <td class="p-3 font-bold text-indigo-700">more interesting, more beautiful, more carefully</td>
+              <td class="p-3 font-bold text-fuchsia-700">most interesting, most beautiful, most carefully</td>
+            </tr>
+            <tr class="bg-amber-50/70">
+              <td class="p-3 font-bold text-amber-800">不規則変化 (Irregular)</td>
+              <td class="p-3">good / well, bad, far</td>
+              <td class="p-3 font-bold text-amber-700">better, worse, farther</td>
+              <td class="p-3 font-bold text-amber-700">best, worst, farthest</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== ONLINE EXAM TAB (100 PTS) ==================== -->
+    <section id="tab-exam" class="tab-panel hidden space-y-6 animate-pop">
+      <div class="rounded-3xl bg-gradient-to-r from-rose-600 via-pink-600 to-indigo-600 p-6 sm:p-8 text-white shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span class="inline-block rounded-full bg-white/20 px-3 py-1 text-xs font-bold uppercase tracking-wider">100 Points Total ｜ One Attempt Only</span>
+            <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold">Online Exam: Units 40–42 📝</h2>
+            <p class="mt-1 text-sm text-rose-50">
+              氏名・クラス・出席番号を入力すると試験を開始できます。解答は1回のみ可能です。終了後に自己採点ができます。
+            </p>
+          </div>
+          <button
+            onclick="openResetModal()"
+            class="rounded-2xl bg-white/20 px-4 py-2.5 text-xs font-bold text-white border border-white/30 hover:bg-white/30 transition backdrop-blur-sm"
+          >
+            🔒 Teacher Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Student Registration Gate -->
+      <div id="examGate" class="glass-card rounded-3xl border border-rose-100 p-6 sm:p-8 shadow-lg">
+        <h3 class="text-xl font-extrabold text-slate-800 mb-2">Student Information (受験者情報)</h3>
+        <p class="text-sm text-slate-500 mb-5">Please fill in all three fields before starting the 100-point exam.</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Name (氏名) *</label>
+            <input id="stuName" type="text" placeholder="e.g. Yamada Taro" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Class (クラス) *</label>
+            <input id="stuClass" type="text" placeholder="e.g. 3-A" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Student Number (出席番号) *</label>
+            <input id="stuNumber" type="text" placeholder="e.g. 12" class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" />
+          </div>
+        </div>
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+          <p class="text-xs text-slate-500">※ 20 questions × 5 points = <strong>100 points</strong>. Data is saved locally on your device.</p>
+          <button onclick="startExam()" class="rounded-2xl bg-gradient-to-r from-indigo-600 to-rose-600 px-7 py-3 text-sm font-extrabold text-white shadow-lg hover:opacity-95 transition">
+            Start Online Exam ➔
+          </button>
+        </div>
+      </div>
+
+      <!-- Exam Questions Area -->
+      <div id="examContent" class="hidden space-y-4">
+        <div class="glass-card rounded-2xl border border-indigo-100 p-4 flex flex-wrap items-center justify-between gap-3">
+          <div id="examStudentBanner" class="text-sm font-bold text-slate-700"></div>
+          <span class="rounded-full bg-indigo-100 px-3 py-1 text-xs font-bold text-indigo-800">20 Questions / 100 pts</span>
+        </div>
+        <div id="examQuestionsList" class="space-y-4"></div>
+        <div class="flex justify-center pt-4">
+          <button
+            id="submitExamBtn"
+            onclick="submitExam()"
+            class="rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 px-8 py-4 text-base font-extrabold text-white shadow-xl hover:opacity-95 transition"
+          >
+            ✅ Finish & Self-Grade (提出して自己採点)
+          </button>
+        </div>
+      </div>
+
+      <!-- Exam Result / Self-Grading Summary -->
+      <div id="examResultCard" class="hidden glass-card rounded-3xl border-2 border-emerald-400 p-6 sm:p-8 shadow-xl space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <span class="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-700">自己採点結果 (Self-Grading Complete)</span>
+            <h3 id="resultTitle" class="mt-2 text-2xl font-extrabold text-slate-800">Great Job!</h3>
+            <p id="resultStudentMeta" class="text-sm text-slate-500 mt-0.5"></p>
+          </div>
+          <div class="rounded-3xl bg-gradient-to-br from-emerald-500 to-teal-600 px-7 py-4 text-center text-white shadow-lg">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-100">Final Score</div>
+            <div class="text-4xl font-extrabold"><span id="resultScore">0</span><span class="text-xl">/100</span></div>
+          </div>
+        </div>
+        <div id="examReviewList" class="space-y-3"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. AUDIO ENGINE (Web Speech API with adjustable rate 0.5x - 1.5x)
+    // =========================================================================
+    let audioSpeed = 1.0;
+
+    const speedSlider = document.getElementById('audioSpeedSlider');
+    const speedLabel = document.getElementById('audioSpeedLabel');
+    speedSlider.addEventListener('input', (e) => {
+      audioSpeed = parseFloat(e.target.value);
+      speedLabel.textContent = audioSpeed.toFixed(1) + 'x';
+    });
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('お使いのブラウザは音声読み上げに対応していません。', 'error');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const cleaned = text.replace(/_+/g, ' blank ').replace(/\s+/g, ' ').trim();
+      const utter = new SpeechSynthesisUtterance(cleaned);
+      utter.lang = 'en-US';
+      utter.rate = audioSpeed;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function showToast(msg, type = 'success') {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.className = `fixed top-20 right-4 z-50 max-w-sm rounded-2xl px-5 py-3 shadow-xl text-sm font-semibold text-white transition-all duration-300 ${
+        type === 'error' ? 'bg-rose-600' : type === 'info' ? 'bg-indigo-600' : 'bg-emerald-600'
+      }`;
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2800);
+    }
+
+    // =========================================================================
+    // 2. TAB NAVIGATION
+    // =========================================================================
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+        document.getElementById('tab-' + target).classList.remove('hidden');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // =========================================================================
+    // 3. DATA FOR UNITS 40, 41, 42 (From Uploaded Documents & Slides)
+    // =========================================================================
+    const UNITS_DATA = {
+      unit40: {
+        badge: 'UNIT 40 ｜ 比較 (1)',
+        title: 'Comparative Form (比較級)',
+        gradient: 'from-indigo-600 via-blue-600 to-cyan-500',
+        introJa: '2つの人や物を比べるときに使う「比較級」の基本ルールと〈比較級＋than〜〉を学びます。',
+        sections: [
+          {
+            heading: '1. 比較級の作り方 (Basic Rules)',
+            explanationJa: '比較級の基本は原級の語尾に -er をつけます。2音節の語のほとんど、3音節以上の語、語尾が -ly の副詞は原級の前に more をつけます。※ early の比較級は earlier。',
+            examples: [
+              { en: 'Harry is taller than his father.', ja: 'ハリーは彼の父よりも背が高い。' },
+              { en: 'This book is more famous than that one.', ja: 'この本はあの本よりも有名だ。' },
+              { en: 'You should drive a car more carefully.', ja: 'もっと注意深く車を運転するべきだ。' }
+            ],
+            problems: [
+              { id: 'u40_1_1', type: 'dropdown', en: 'Harry is ( ___ ) than his father. ( tall )', ja: 'ハリーは父よりも背が高い。', answer: 'taller', options: ['tall', 'taller', 'tallest', 'more tall'], audio: 'Harry is taller than his father.' },
+              { id: 'u40_1_2', type: 'dropdown', en: 'Kyoko is ( ___ ) than I. ( old )', ja: 'キョウコは私よりも年上だ。', answer: 'older', options: ['old', 'older', 'more old', 'oldest'], audio: 'Kyoko is older than I.' },
+              { id: 'u40_1_3', type: 'dropdown', en: 'This book is ( ___ ) than that one. ( famous )', ja: 'この本はあの本よりも有名だ。', answer: 'more famous', options: ['famouser', 'more famous', 'most famous', 'famous'], audio: 'This book is more famous than that one.' },
+              { id: 'u40_1_4', type: 'dropdown', en: 'This bed is ( ___ ) than that one. ( big )', ja: 'このベッドはあのベッドよりも大きい。', answer: 'bigger', options: ['biger', 'bigger', 'more big', 'biggest'], audio: 'This bed is bigger than that one.' },
+              { id: 'u40_1_5', type: 'dropdown', en: 'I got up ( ___ ) than my mother this morning. ( early )', ja: '今朝、私は母よりも早く起きた。', answer: 'earlier', options: ['earlyer', 'earlier', 'more early', 'earliest'], audio: 'I got up earlier than my mother this morning.' },
+              { id: 'u40_1_6', type: 'dropdown', en: 'This watch must be ( ___ ) than that one. ( expensive )', ja: 'この時計はあの時計よりも高価に違いない。', answer: 'more expensive', options: ['expensiver', 'more expensive', 'most expensive', 'expensive'], audio: 'This watch must be more expensive than that one.' },
+              { id: 'u40_1_7', type: 'dropdown', en: 'You should drive a car ( ___ ). ( carefully )', ja: 'もっと注意深く車を運転するべきだ。', answer: 'more carefully', options: ['carefullier', 'more carefully', 'most carefully', 'careful'], audio: 'You should drive a car more carefully.' }
+            ]
+          },
+          {
+            heading: '2. 〈比較級＋than〜〉「〜より…」',
+            explanationJa: '「〜より…」と何かを比べるときは、〈比較級＋than〜〉で表します。',
+            examples: [
+              { en: 'My cat is smaller than yours.', ja: '私のネコはあなたのネコよりも小さい。' },
+              { en: 'Tom is smaller than Mike.', ja: 'トムはマイクよりも背が低い。' }
+            ],
+            problems: [
+              { id: 'u40_2a_1', type: 'dropdown', en: 'Jim is ( ___ ) Ken. 【strong】', ja: 'ジムはケンよりも強い。', answer: 'stronger than', options: ['strong than', 'stronger than', 'more strong than', 'strongest than'], audio: 'Jim is stronger than Ken.' },
+              { id: 'u40_2a_2', type: 'dropdown', en: "Mike's score on the math test is ( ___ ) Lisa's. 【high】", ja: 'マイクの数学のテストの点はリサのより高い。', answer: 'higher than', options: ['high than', 'higher than', 'more high than', 'highest than'], audio: "Mike's score on the math test is higher than Lisa's." },
+              { id: 'u40_2a_3', type: 'dropdown', en: 'This room is ( ___ ) the next room. 【large】', ja: 'この部屋は隣の部屋よりも広い。', answer: 'larger than', options: ['large than', 'larger than', 'more large than', 'largest than'], audio: 'This room is larger than the next room.' },
+              { id: 'u40_2a_4', type: 'dropdown', en: 'Kaori swims ( ___ ) Ryota. 【fast】', ja: 'カオリはリョウタよりも速く泳ぐ。', answer: 'faster than', options: ['fast than', 'faster than', 'more fast than', 'fastest than'], audio: 'Kaori swims faster than Ryota.' },
+              { id: 'u40_2a_5', type: 'dropdown', en: "Yuko's hair is ( ___ ) Aki's. 【long】", ja: 'ユウコの髪はアキの髪よりも長い。', answer: 'longer than', options: ['long than', 'longer than', 'more long than', 'longest than'], audio: "Yuko's hair is longer than Aki's." },
+              { id: 'u40_2a_6', type: 'dropdown', en: 'This computer is ( ___ ) mine. 【new】', ja: 'このコンピュータは私のものよりも新しい。', answer: 'newer than', options: ['new than', 'newer than', 'more new than', 'newest than'], audio: 'This computer is newer than mine.' },
+              { id: 'u40_2b_1', type: 'text', en: 'Mr. Brown is __________ __________ my father.', ja: 'ブラウンさんは私の父よりも若い。', answer: 'younger than', audio: 'Mr. Brown is younger than my father.' },
+              { id: 'u40_2b_2', type: 'text', en: 'Mary plays the piano __________ __________ I.', ja: 'メアリーは私よりも上手にピアノを弾く。', answer: 'better than', audio: 'Mary plays the piano better than I.' },
+              { id: 'u40_2b_3', type: 'text', en: 'I think this vase is __________ __________ __________ that one.', ja: '私は、この花びんはあの花びんよりも美しいと思う。', answer: 'more beautiful than', audio: 'I think this vase is more beautiful than that one.' },
+              { id: 'u40_2b_4', type: 'text', en: 'He mastered English __________ __________ than I.', ja: '彼は私よりも早く英語を習得した。', answer: 'more quickly', audio: 'He mastered English more quickly than I.' },
+              { id: 'u40_2b_5', type: 'text', en: 'This question is __________ __________ __________ that one.', ja: 'この問題はあの問題よりも難しい。', answer: 'more difficult than', audio: 'This question is more difficult than that one.' },
+              { id: 'u40_2b_6', type: 'text', en: 'Tom is __________ __________ before.', ja: 'トムは以前よりも幸せだ。', answer: 'happier than', audio: 'Tom is happier than before.' }
+            ]
+          },
+          {
+            heading: '3. 並べ替え問題 (Word Order Rearrangement)',
+            explanationJa: '日本文に合うように、語句をタップして正しい順番に並べましょう。',
+            examples: [],
+            problems: [
+              { id: 'u40_2c_1', type: 'scramble', ja: 'このスーツケースはあのスーツケースよりも小さい。', words: ['that one', 'is', 'than', 'this suitcase', 'smaller'], answer: 'this suitcase is smaller than that one', audio: 'This suitcase is smaller than that one.' },
+              { id: 'u40_2c_2', type: 'scramble', ja: 'ケンジはあなたよりもゆっくり話す。', words: ['speaks', 'you', 'Kenji', 'slowly', 'than', 'more'], answer: 'Kenji speaks more slowly than you', audio: 'Kenji speaks more slowly than you.' },
+              { id: 'u40_2c_3', type: 'scramble', ja: 'なぜ女性は男性よりも長く生きるのですか。', words: ['men', 'women', 'why', 'longer', 'live', 'do', 'than'], answer: 'why do women live longer than men', audio: 'Why do women live longer than men?' },
+              { id: 'u40_2c_4', type: 'scramble', ja: 'ナンシーはいつもよりも熱心に働いている。', words: ['is', 'than', 'working', 'Nancy', 'usual', 'harder'], answer: 'Nancy is working harder than usual', audio: 'Nancy is working harder than usual.' },
+              { id: 'u40_2c_5', type: 'scramble', ja: '私が予想していたよりももっとたくさんのお金が必要だ。( ... expected. )', words: ['money', 'I', 'I', 'more', 'than', 'need'], answer: 'I need more money than I', audio: 'I need more money than I expected.' }
+            ]
+          }
+        ]
+      },
+
+      unit41: {
+        badge: 'UNIT 41 ｜ 比較 (2)',
+        title: 'Superlative Form (最上級)',
+        gradient: 'from-emerald-600 via-teal-600 to-cyan-600',
+        introJa: '3つ以上の中で「最も…」を表す最上級、〈one of the＋最上級＋複数名詞〉、〈the＋序数＋最上級〉を学びます。',
+        sections: [
+          {
+            heading: '1. 最上級の作り方 (Basic Rules)',
+            explanationJa: '最上級の基本は原級の語尾に -est をつけ、前に the を置きます。長い語や -ly の副詞は most をつけます。※ early → earliest, good → best, bad → worst。',
+            examples: [
+              { en: 'Tokyo Skytree is the highest tower in Japan.', ja: '東京スカイツリーは日本で最も高いタワーだ。' },
+              { en: 'The cat is the smallest of the four.', ja: 'そのネコは4匹の中で最も小さい。' }
+            ],
+            problems: [
+              { id: 'u41_1_1', type: 'dropdown', en: 'Mike is the ( ___ ) of the three. ( old )', ja: 'マイクは3人の中で最も年上だ。', answer: 'oldest', options: ['older', 'oldest', 'most old', 'old'], audio: 'Mike is the oldest of the three.' },
+              { id: 'u41_1_2', type: 'dropdown', en: 'February is the ( ___ ) month of all. ( short )', ja: '2月はすべての月の中で最も短い。', answer: 'shortest', options: ['shorter', 'shortest', 'most short', 'short'], audio: 'February is the shortest month of all.' },
+              { id: 'u41_1_3', type: 'dropdown', en: 'Lake Mashu is the ( ___ ) lake in Japan. ( clear )', ja: '摩周湖は日本で最も澄んだ湖だ。', answer: 'clearest', options: ['clearer', 'clearest', 'most clear', 'clear'], audio: 'Lake Mashu is the clearest lake in Japan.' },
+              { id: 'u41_1_4', type: 'dropdown', en: 'What subject is the ( ___ ) for you? ( difficult )', ja: 'どの教科があなたにとって最も難しいですか。', answer: 'most difficult', options: ['difficultest', 'more difficult', 'most difficult', 'difficult'], audio: 'What subject is the most difficult for you?' },
+              { id: 'u41_1_5', type: 'dropdown', en: 'Tokyo Skytree is the ( ___ ) tower in Japan. ( high )', ja: '東京スカイツリーは日本で最も高いタワーだ。', answer: 'highest', options: ['higher', 'highest', 'most high', 'high'], audio: 'Tokyo Skytree is the highest tower in Japan.' },
+              { id: 'u41_1_6', type: 'dropdown', en: 'I think this is the ( ___ ) garden of the five. ( beautiful )', ja: 'これは5つの中で最も美しい庭だと思う。', answer: 'most beautiful', options: ['beautifulest', 'more beautiful', 'most beautiful', 'beautiful'], audio: 'I think this is the most beautiful garden of the five.' },
+              { id: 'u41_1_7', type: 'dropdown', en: 'Bob is the ( ___ ) soccer player in our team. ( good )', ja: 'ボブは私たちのチームで最も上手なサッカー選手だ。', answer: 'best', options: ['goodest', 'better', 'best', 'most good'], audio: 'Bob is the best soccer player in our team.' }
+            ]
+          },
+          {
+            heading: '2. 最上級と of / in の使い分け',
+            explanationJa: '数などの集団であれば of（of the three, of all）、範囲や場所であれば in（in Japan, in our class）を用います。',
+            examples: [
+              { en: 'Tom swims the fastest of all the students.', ja: 'トムは全生徒の中で最も速く泳ぐ。' },
+              { en: 'Meg is the kindest in our class.', ja: 'メグは私たちのクラスで最も親切だ。' }
+            ],
+            problems: [
+              { id: 'u41_2a_1', type: 'dropdown', en: 'Jim is ( ___ ) of the three. 【tall】', ja: 'ジムは3人の中で最も背が高い。', answer: 'the tallest', options: ['tallest', 'the tallest', 'the taller', 'most tall'], audio: 'Jim is the tallest of the three.' },
+              { id: 'u41_2a_2', type: 'dropdown', en: 'Maki can run ( ___ ) all. 【fast】', ja: 'マキはみんなの中で最も速く走れる。', answer: 'the fastest of', options: ['the fastest in', 'the fastest of', 'faster of', 'fastest in'], audio: 'Maki can run the fastest of all.' },
+              { id: 'u41_2a_3', type: 'dropdown', en: 'This T-shirt is ( ___ ) the four. 【cheap】', ja: 'このTシャツは4枚の中で最も安い。', answer: 'the cheapest of', options: ['the cheapest in', 'the cheapest of', 'cheaper of', 'most cheap of'], audio: 'This T-shirt is the cheapest of the four.' },
+              { id: 'u41_2a_4', type: 'dropdown', en: 'John is ( ___ ) of the three. 【big】', ja: 'ジョンは3匹の中で最も大きい。', answer: 'the biggest', options: ['biggest', 'the biggest', 'bigger', 'the bigger'], audio: 'John is the biggest of the three.' },
+              { id: 'u41_2a_5', type: 'dropdown', en: 'This is ( ___ ) ribbon of all. 【long】', ja: 'これはすべての中で最も長いリボンだ。', answer: 'the longest', options: ['the longest', 'longest', 'the longer', 'most long'], audio: 'This is the longest ribbon of all.' },
+              { id: 'u41_2a_6', type: 'dropdown', en: "I'm ( ___ ) my family. 【young】", ja: '私は家族の中で最も若い。', answer: 'the youngest in', options: ['the youngest of', 'the youngest in', 'youngest in', 'younger in'], audio: "I'm the youngest in my family." },
+              { id: 'u41_2b_1', type: 'text', en: 'This summer is __________ __________ in ten years.', ja: '今年の夏はこの10年で最も暑い。', answer: 'the hottest', audio: 'This summer is the hottest in ten years.' },
+              { id: 'u41_2b_2', type: 'text', en: 'Meg is __________ __________ __________ our class.', ja: 'メグは私たちのクラスで最も親切だ。', answer: 'the kindest in', audio: 'Meg is the kindest in our class.' },
+              { id: 'u41_2b_3', type: 'text', en: 'Who got up __________ __________ __________ your family?', ja: 'あなたの家族でだれが最も早く起きましたか。', answer: 'the earliest in', audio: 'Who got up the earliest in your family?' },
+              { id: 'u41_2b_4', type: 'text', en: 'It was __________ __________ thing in his life.', ja: 'それは彼の人生で最もつらいことだった。', answer: 'the hardest', audio: 'It was the hardest thing in his life.' },
+              { id: 'u41_2b_5', type: 'text', en: 'This movie is the __________ __________ __________ the four.', ja: 'この映画は4本の中で最もおもしろい。', answer: 'most interesting of', audio: 'This movie is the most interesting of the four.' },
+              { id: 'u41_2b_6', type: 'text', en: "This is __________ __________ novel I've ever read.", ja: 'これは私が今までに読んだ中で最悪の小説だ。', answer: 'the worst', audio: "This is the worst novel I've ever read." }
+            ]
+          },
+          {
+            heading: '3. 〈one of the＋最上級＋複数名詞〉／〈the＋序数＋最上級〉',
+            explanationJa: '「最も…な〜のひとつ」は one of the + 最上級 + 名詞の複数形。「○番目に…な」は the + 序数 (second, third...) + 最上級 + 名詞。',
+            examples: [
+              { en: 'The Amazon is the second longest river in the world.', ja: 'アマゾン川は世界で2番目に長い川です。' },
+              { en: 'Tokyo is one of the largest cities in the world.', ja: '東京は世界でも最大規模の都市の1つだ。' }
+            ],
+            problems: [
+              { id: 'u41_3_1', type: 'scramble', ja: 'ニュートンは世界で最も偉大な科学者の１人だ。( Newton ... the world. )', words: ['in', 'the', 'is', 'of', 'greatest', 'one', 'scientists'], answer: 'is one of the greatest scientists in', audio: 'Newton is one of the greatest scientists in the world.' },
+              { id: 'u41_3_2', type: 'scramble', ja: '東京はアジアで最もにぎやかな都市のひとつだ。( ... in Asia. )', words: ['of', 'one', 'Tokyo', 'busiest', 'is', 'cities', 'the'], answer: 'Tokyo is one of the busiest cities', audio: 'Tokyo is one of the busiest cities in Asia.' },
+              { id: 'u41_3_3', type: 'scramble', ja: 'ヨーロッパで3番目に大きな湖は何ですか。( ... Europe? )', words: ['largest', 'in', 'is', 'lake', 'the', 'what', 'third'], answer: 'what is the third largest lake in', audio: 'What is the third largest lake in Europe?' },
+              { id: 'u41_3_4', type: 'scramble', ja: '彼は私の2番目の兄だ。( ... of mine. )', words: ['brother', 'second', 'he', 'eldest', 'the', 'is'], answer: 'he is the second eldest brother', audio: 'He is the second eldest brother of mine.' }
+            ]
+          }
+        ]
+      },
+
+      unit42: {
+        badge: 'UNIT 42 ｜ 比較 (3)',
+        title: 'Equal Comparison (原級 as ... as)',
+        gradient: 'from-purple-600 via-fuchsia-600 to-pink-500',
+        introJa: '〈as＋原級＋as〉「同じくらい」、〈not as＋原級＋as〉「ほど…でない」、〈as many/much＋名詞＋as〉を学びます。',
+        sections: [
+          {
+            heading: '1. 〈as＋原級＋as〉／比較級／最上級の総復習',
+            explanationJa: '比べている2つが同じくらいであることを表すときは〈as＋原級＋as〉を用います。',
+            examples: [
+              { en: 'Tom is as tall as Mike.', ja: 'トムはマイクと同じくらいの背の高さだ。' },
+              { en: 'Tokyo Skytree is two times as tall as Tokyo Tower.', ja: '東京スカイツリーは東京タワーの2倍の高さだ。' }
+            ],
+            problems: [
+              { id: 'u42_1a_1', type: 'dropdown', en: 'Emma is as ( ___ ) Mary. 【old】', ja: 'エマはメアリーと同じくらいの年齢だ。', answer: 'old as', options: ['old as', 'older as', 'oldest as', 'as old'], audio: 'Emma is as old as Mary.' },
+              { id: 'u42_1a_2', type: 'dropdown', en: 'Ken is ( ___ ) Mary. 【old】', ja: 'ケンはメアリーよりも年上だ。', answer: 'older than', options: ['old as', 'older than', 'the oldest', 'more old than'], audio: 'Ken is older than Mary.' },
+              { id: 'u42_1a_3', type: 'dropdown', en: 'Bob is ( ___ ) the four. 【old】', ja: 'ボブは4人の中で最も年上だ。', answer: 'the oldest of', options: ['the oldest in', 'the oldest of', 'older than', 'as old as'], audio: 'Bob is the oldest of the four.' },
+              { id: 'u42_1a_4', type: 'dropdown', en: "Jim's racket is as ( ___ ) Lisa's. 【expensive】", ja: 'ジムのラケットはリサのラケットと同じくらい高価だ。', answer: 'expensive as', options: ['expensive as', 'more expensive as', 'most expensive as', 'expensive than'], audio: "Jim's racket is as expensive as Lisa's." },
+              { id: 'u42_1a_5', type: 'dropdown', en: "Lisa's racket is ( ___ ) Mike's. 【expensive】", ja: 'リサのラケットはマイクのラケットよりも高価だ。', answer: 'more expensive than', options: ['expensive as', 'more expensive than', 'the most expensive', 'expensiver than'], audio: "Lisa's racket is more expensive than Mike's." },
+              { id: 'u42_1a_6', type: 'dropdown', en: "Maki's racket is ( ___ ) of the four. 【expensive】", ja: 'マキのラケットは4本の中で最も高価だ。', answer: 'the most expensive', options: ['the most expensive', 'most expensive', 'more expensive', 'as expensive'], audio: "Maki's racket is the most expensive of the four." },
+              { id: 'u42_1a_7', type: 'dropdown', en: "Nancy's bag is ( ___ ) Ryo's. 【large】", ja: 'ナンシーのかばんはリョウのかばんと同じくらいの大きさだ。', answer: 'as large as', options: ['as large as', 'as larger as', 'larger than', 'the largest of'], audio: "Nancy's bag is as large as Ryo's." },
+              { id: 'u42_1a_8', type: 'dropdown', en: "Yuki's bag is ( ___ ) Ryo's. 【large】", ja: 'ユキのかばんはリョウのかばんよりも大きい。', answer: 'larger than', options: ['as large as', 'larger than', 'the largest of', 'more large than'], audio: "Yuki's bag is larger than Ryo's." },
+              { id: 'u42_1a_9', type: 'dropdown', en: "Yuki's bag is ( ___ ) the three. 【large】", ja: 'ユキのかばんは3つの中で最も大きい。', answer: 'the largest of', options: ['the largest in', 'the largest of', 'larger than', 'as large as'], audio: "Yuki's bag is the largest of the three." },
+              { id: 'u42_1b_1', type: 'text', en: 'Tomoko speaks English as __________ __________ a native speaker.', ja: 'トモコはネイティブスピーカーと同じくらい上手に英語を話す。', answer: 'well as', audio: 'Tomoko speaks English as well as a native speaker.' },
+              { id: 'u42_1b_2', type: 'text', en: 'I got up as __________ __________ my father this morning.', ja: '私は今朝、父と同じくらい早く起きた。', answer: 'early as', audio: 'I got up as early as my father this morning.' },
+              { id: 'u42_1b_3', type: 'text', en: 'I feel __________ __________ yesterday.', ja: '私は昨日よりも気分がいい。', answer: 'better than', audio: 'I feel better than yesterday.' },
+              { id: 'u42_1b_4', type: 'text', en: 'This game is __________ __________ __________ that one.', ja: 'このゲームはあのゲームよりもわくわくさせる。', answer: 'more exciting than', audio: 'This game is more exciting than that one.' },
+              { id: 'u42_1b_5', type: 'text', en: 'He is __________ __________ __________ this town.', ja: '彼はこの町で最も金持ちだ。', answer: 'the richest in', audio: 'He is the richest in this town.' }
+            ]
+          },
+          {
+            heading: '2. 〈not as＋原級＋as〜〉「〜ほど…でない」',
+            explanationJa: '否定文で〈not as＋原級＋as〜〉とすると「〜ほど…でない」という意味になります。',
+            examples: [
+              { en: "My cat isn't as small as yours.", ja: '私のネコはあなたのネコほど小さくない。' },
+              { en: 'Shane is not as tall as Mike.', ja: 'シェーンはマイクほど背が高くない。' }
+            ],
+            problems: [
+              { id: 'u42_2_1', type: 'text', en: 'My computer is __________ __________ __________ as his.', ja: '私のコンピュータは彼のコンピュータほど新しくない。', answer: 'not as new', audio: 'My computer is not as new as his.' },
+              { id: 'u42_2_2', type: 'text', en: 'This building __________ __________ as __________ that one.', ja: 'この建物はあの建物ほど高くない。', answer: 'is not tall', audio: 'This building is not as tall as that one.' },
+              { id: 'u42_2_3', type: 'text', en: 'The moon is __________ __________ __________ as the sun.', ja: '月は太陽ほど明るく（bright）ない。', answer: 'not as bright', audio: 'The moon is not as bright as the sun.' },
+              { id: 'u42_2_4', type: 'text', en: "This book isn't __________ __________ __________ I expected.", ja: 'この本は期待したほどおもしろくはない。', answer: 'as interesting as', audio: "This book isn't as interesting as I expected." }
+            ]
+          },
+          {
+            heading: '3. 〈as many/much＋名詞＋as〜〉並べ替え',
+            explanationJa: '数えられる名詞の複数形には many、数えられない名詞には much を使います。',
+            examples: [
+              { en: 'My father has as many CDs as you.', ja: '父はあなたと同じくらいの数のCDを持っている。' },
+              { en: 'I have to do as much work as he.', ja: '私は彼と同じくらいの量の仕事をしなければならない。' }
+            ],
+            problems: [
+              { id: 'u42_3_1', type: 'scramble', ja: 'あなたはタクミと同じくらいの数の本を持っていますか。( ... Takumi? )', words: ['as', 'have', 'do', 'as', 'you', 'books', 'many'], answer: 'do you have as many books as', audio: 'Do you have as many books as Takumi?' },
+              { id: 'u42_3_2', type: 'scramble', ja: '私は弟と同じくらいの量の宿題がある。( ... my brother. )', words: ['much', 'I', 'homework', 'as', 'as', 'have'], answer: 'I have as much homework as', audio: 'I have as much homework as my brother.' },
+              { id: 'u42_3_3', type: 'scramble', ja: 'あなたはほしいだけの水を手に入れることができる。( ... you want. )', words: ['can', 'water', 'you', 'much', 'as', 'as', 'get'], answer: 'you can get as much water as', audio: 'You can get as much water as you want.' },
+              { id: 'u42_3_4', type: 'scramble', ja: '私はアンと同じくらいの数の服を買った。( ... Ann. )', words: ['as', 'I', 'many', 'bought', 'as', 'clothes'], answer: 'I bought as many clothes as', audio: 'I bought as many clothes as Ann.' },
+              { id: 'u42_3_5', type: 'scramble', ja: 'サムはビルほどお金を使わなかった。( ... Bill. )', words: ['much', 'as', 'Sam', 'as', 'spend', "didn't", 'money'], answer: "Sam didn't spend as much money as", audio: "Sam didn't spend as much money as Bill." }
+            ]
+          }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 4. RENDER UNITS 40, 41, 42
+    // =========================================================================
+    const scrambleSelections = {};
+
+    function renderUnit(unitKey) {
+      const unit = UNITS_DATA[unitKey];
+      const container = document.getElementById('tab-' + unitKey);
+      let html = `
+        <div class="rounded-3xl bg-gradient-to-r ${unit.gradient} p-6 sm:p-8 text-white shadow-xl">
+          <span class="inline-block rounded-full bg-white/20 px-3 py-1 text-xs font-bold uppercase tracking-wider">${unit.badge}</span>
+          <h2 class="mt-2 text-2xl sm:text-3xl font-extrabold">${unit.title}</h2>
+          <p class="mt-1 text-sm text-white/90">${unit.introJa}</p>
+        </div>
+      `;
+
+      unit.sections.forEach((sec) => {
+        html += `<div class="glass-card rounded-3xl border border-slate-100 p-5 sm:p-6 shadow-md space-y-5">`;
+        html += `
+          <div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-slate-800">${sec.heading}</h3>
+            <p class="mt-1 text-sm text-slate-600 leading-relaxed">${sec.explanationJa}</p>
+          </div>
+        `;
+
+        if (sec.examples.length > 0) {
+          html += `<div class="grid gap-3 sm:grid-cols-2">`;
+          sec.examples.forEach(ex => {
+            html += `
+              <div class="rounded-2xl border border-indigo-100 bg-indigo-50/60 p-4 flex items-start justify-between gap-3">
+                <div>
+                  <p class="font-bold text-indigo-900 text-sm sm:text-base">${ex.en}</p>
+                  <p class="text-xs text-slate-600 mt-1">${ex.ja}</p>
+                </div>
+                <button onclick="speakText('${ex.en.replace(/'/g, "\\'")}')" class="shrink-0 rounded-full bg-white p-2.5 text-indigo-600 shadow-sm hover:bg-indigo-100 transition" title="Listen">
+                  🔊
+                </button>
+              </div>
+            `;
+          });
+          html += `</div>`;
+        }
+
+        html += `<div class="space-y-4">`;
+        sec.problems.forEach((p, idx) => {
+          const safeAudio = p.audio.replace(/'/g, "\\'");
+          html += `
+            <div class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm space-y-3" id="card_${p.id}">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <span class="inline-block rounded-lg bg-slate-100 px-2 py-0.5 text-[11px] font-bold text-slate-500 mb-1">Q${idx + 1}</span>
+                  ${p.en ? `<p class="font-bold text-slate-800 text-sm sm:text-base">${p.en}</p>` : ''}
+                  <p class="text-xs text-slate-500 mt-0.5">${p.ja}</p>
+                </div>
+                <button onclick="speakText('${safeAudio}')" class="shrink-0 rounded-full bg-indigo-50 p-2.5 text-indigo-600 hover:bg-indigo-100 transition" title="Play Audio">
+                  🔊
+                </button>
+              </div>
+          `;
+
+          if (p.type === 'dropdown') {
+            html += `
+              <div class="flex flex-wrap items-center gap-2">
+                <select id="in_${p.id}" class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-700 focus:border-indigo-500 focus:outline-none">
+                  <option value="">-- Select Answer --</option>
+                  ${p.options.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
+                </select>
+                <button onclick="checkProblem('${p.id}', '${p.answer.replace(/'/g, "\\'")}')" class="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white hover:bg-indigo-700 transition">
+                  Check
+                </button>
+                <span id="fb_${p.id}" class="text-xs font-bold"></span>
+              </div>
+            `;
+          } else if (p.type === 'text') {
+            html += `
+              <div class="flex flex-wrap items-center gap-2">
+                <input id="in_${p.id}" type="text" placeholder="Type your answer..." class="w-full sm:w-72 rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-700 focus:border-indigo-500 focus:outline-none" />
+                <button onclick="checkProblem('${p.id}', '${p.answer.replace(/'/g, "\\'")}')" class="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white hover:bg-indigo-700 transition">
+                  Check
+                </button>
+                <span id="fb_${p.id}" class="text-xs font-bold"></span>
+              </div>
+            `;
+          } else if (p.type === 'scramble') {
+            scrambleSelections[p.id] = [];
+            html += `
+              <div class="space-y-2">
+                <div id="ansbox_${p.id}" class="min-h-[44px] rounded-xl border-2 border-dashed border-indigo-200 bg-indigo-50/40 p-2 flex flex-wrap gap-2 items-center">
+                  <span class="text-xs text-slate-400">Tap the words below to build the sentence...</span>
+                </div>
+                <div id="bank_${p.id}" class="flex flex-wrap gap-2">
+                  ${p.words.map((w, wi) => `
+                    <button onclick="toggleScrambleWord('${p.id}', ${wi}, '${w.replace(/'/g, "\\'")}')" id="chip_${p.id}_${wi}" class="word-chip rounded-xl border border-slate-300 bg-white px-3 py-1.5 text-sm font-bold text-slate-700 shadow-sm hover:border-indigo-400 hover:bg-indigo-50">
+                      ${w}
+                    </button>
+                  `).join('')}
+                </div>
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                  <button onclick="checkScramble('${p.id}', '${p.answer.replace(/'/g, "\\'")}')" class="rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white hover:bg-indigo-700 transition">
+                    Check Order
+                  </button>
+                  <button onclick="resetScramble('${p.id}')" class="rounded-xl bg-slate-200 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-300 transition">
+                    Clear
+                  </button>
+                  <span id="fb_${p.id}" class="text-xs font-bold"></span>
+                </div>
+              </div>
+            `;
+          }
+          html += `</div>`;
+        });
+        html += `</div></div>`;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function checkProblem(id, correctAns) {
+      const val = document.getElementById('in_' + id).value.trim().replace(/\s+/g, ' ').toLowerCase();
+      const target = correctAns.trim().replace(/\s+/g, ' ').toLowerCase();
+      const fb = document.getElementById('fb_' + id);
+      if (!val) {
+        fb.textContent = '答えを入力・選択してください。';
+        fb.className = 'text-xs font-bold text-amber-600';
+        return;
+      }
+      if (val === target) {
+        fb.textContent = '⭕ Correct! 正解！';
+        fb.className = 'text-xs font-bold text-emerald-600';
+      } else {
+        fb.textContent = `❌ 正解: ${correctAns}`;
+        fb.className = 'text-xs font-bold text-rose-600';
+      }
+    }
+
+    function toggleScrambleWord(id, wi, word) {
+      const chip = document.getElementById(`chip_${id}_${wi}`);
+      const list = scrambleSelections[id];
+      const existingIdx = list.findIndex(item => item.wi === wi);
+      if (existingIdx >= 0) {
+        list.splice(existingIdx, 1);
+        chip.classList.remove('opacity-40', 'bg-slate-100');
+      } else {
+        list.push({ wi, word });
+        chip.classList.add('opacity-40', 'bg-slate-100');
+      }
+      renderScrambleBox(id);
+    }
+
+    function renderScrambleBox(id) {
+      const box = document.getElementById('ansbox_' + id);
+      const list = scrambleSelections[id];
+      if (list.length === 0) {
+        box.innerHTML = '<span class="text-xs text-slate-400">Tap the words below to build the sentence...</span>';
+        return;
+      }
+      box.innerHTML = list.map(item => `
+        <button onclick="toggleScrambleWord('${id}', ${item.wi}, '${item.word.replace(/'/g, "\\'")}')" class="rounded-xl bg-indigo-600 px-3 py-1 text-sm font-bold text-white shadow-sm hover:bg-rose-500 transition">
+          ${item.word}
+        </button>
+      `).join('');
+    }
+
+    function resetScramble(id) {
+      scrambleSelections[id].forEach(item => {
+        const chip = document.getElementById(`chip_${id}_${item.wi}`);
+        if (chip) chip.classList.remove('opacity-40', 'bg-slate-100');
+      });
+      scrambleSelections[id] = [];
+      renderScrambleBox(id);
+      document.getElementById('fb_' + id).textContent = '';
+    }
+
+    function checkScramble(id, correctAns) {
+      const userSentence = scrambleSelections[id].map(i => i.word).join(' ').trim().toLowerCase();
+      const target = correctAns.trim().toLowerCase();
+      const fb = document.getElementById('fb_' + id);
+      if (!userSentence) {
+        fb.textContent = '語句をタップして並べてください。';
+        fb.className = 'text-xs font-bold text-amber-600';
+        return;
+      }
+      if (userSentence === target) {
+        fb.textContent = '⭕ Correct! パーフェクト！';
+        fb.className = 'text-xs font-bold text-emerald-600';
+      } else {
+        fb.textContent = `❌ 正解: ${correctAns}`;
+        fb.className = 'text-xs font-bold text-rose-600';
+      }
+    }
+
+    // =========================================================================
+    // 5. GAMIFIED ADJECTIVE FORMS LAB
+    // =========================================================================
+    const ADJECTIVES = [
+      { pos: 'tall', comp: 'taller', sup: 'tallest', ja: '背が高い', rule: '基本: +er / +est' },
+      { pos: 'big', comp: 'bigger', sup: 'biggest', ja: '大きい', rule: '短母音+子音: 子音重ねる' },
+      { pos: 'hot', comp: 'hotter', sup: 'hottest', ja: '暑い', rule: '短母音+子音: 子音重ねる' },
+      { pos: 'wide', comp: 'wider', sup: 'widest', ja: '広い', rule: '語尾が e: +r / +st' },
+      { pos: 'large', comp: 'larger', sup: 'largest', ja: '大きい・広い', rule: '語尾が e: +r / +st' },
+      { pos: 'happy', comp: 'happier', sup: 'happiest', ja: '幸せな', rule: '語尾が y: iに変えて+er/+est' },
+      { pos: 'early', comp: 'earlier', sup: 'earliest', ja: '早い', rule: '語尾が y: iに変えて+er/+est' },
+      { pos: 'busy', comp: 'busier', sup: 'busiest', ja: '忙しい・にぎやかな', rule: '語尾が y: iに変えて+er/+est' },
+      { pos: 'famous', comp: 'more famous', sup: 'most famous', ja: '有名な', rule: '長い語: more / most' },
+      { pos: 'beautiful', comp: 'more beautiful', sup: 'most beautiful', ja: '美しい', rule: '長い語: more / most' },
+      { pos: 'expensive', comp: 'more expensive', sup: 'most expensive', ja: '高価な', rule: '長い語: more / most' },
+      { pos: 'difficult', comp: 'more difficult', sup: 'most difficult', ja: '難しい', rule: '長い語: more / most' },
+      { pos: 'good', comp: 'better', sup: 'best', ja: '良い', rule: '不規則変化' },
+      { pos: 'bad', comp: 'worse', sup: 'worst', ja: '悪い', rule: '不規則変化' },
+      { pos: 'far', comp: 'farther', sup: 'farthest', ja: '遠い', rule: '不規則変化' }
+    ];
+
+    let gameScore = 0;
+    let gameStreak = 0;
+    let currentGameQ = null;
+
+    function switchGameMode(mode) {
+      document.getElementById('gameQuizView').classList.toggle('hidden', mode !== 'quiz');
+      document.getElementById('gameCardsView').classList.toggle('hidden', mode !== 'cards');
+      document.getElementById('gameRulesView').classList.toggle('hidden', mode !== 'rules');
+      ['Quiz', 'Cards', 'Rules'].forEach(m => {
+        const btn = document.getElementById('btnMode' + m);
+        if (m.toLowerCase() === mode) {
+          btn.className = 'rounded-2xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white shadow-md';
+        } else {
+          btn.className = 'rounded-2xl bg-white px-5 py-2.5 text-sm font-bold text-slate-700 shadow-sm hover:bg-indigo-50';
+        }
+      });
+    }
+
+    function nextGameQuestion() {
+      const item = ADJECTIVES[Math.floor(Math.random() * ADJECTIVES.length)];
+      const askComp = Math.random() < 0.5;
+      const correct = askComp ? item.comp : item.sup;
+      currentGameQ = { item, askComp, correct };
+
+      document.getElementById('quizRuleBadge').textContent = item.rule;
+      document.getElementById('quizPromptText').textContent = askComp
+        ? '比較級 (Comparative Form) はどれ？'
+        : '最上級 (Superlative Form) はどれ？';
+      document.getElementById('quizBaseWord').textContent = item.pos;
+      document.getElementById('quizJapanese').textContent = item.ja;
+      document.getElementById('quizFeedback').classList.add('hidden');
+
+      const distractors = new Set([correct]);
+      distractors.add(askComp ? item.sup : item.comp);
+      distractors.add('more ' + item.pos);
+      distractors.add(item.pos + (askComp ? 'er' : 'est'));
+      const options = Array.from(distractors).slice(0, 4).sort(() => Math.random() - 0.5);
+
+      document.getElementById('quizOptions').innerHTML = options.map(opt => `
+        <button onclick="answerGame('${opt.replace(/'/g, "\\'")}')" class="rounded-2xl border-2 border-indigo-100 bg-white py-3.5 px-4 text-base font-bold text-slate-800 shadow-sm hover:border-indigo-500 hover:bg-indigo-50 transition">
+          ${opt}
+        </button>
+      `).join('');
+    }
+
+    function speakCurrentGameWord() {
+      if (currentGameQ) speakText(currentGameQ.item.pos);
+    }
+
+    function answerGame(choice) {
+      const fb = document.getElementById('quizFeedback');
+      fb.classList.remove('hidden');
+      if (choice === currentGameQ.correct) {
+        gameScore += 10;
+        gameStreak += 1;
+        fb.className = 'mt-4 rounded-2xl p-4 text-center text-sm font-bold bg-emerald-100 text-emerald-800';
+        fb.textContent = `🎉 Correct! ${currentGameQ.item.pos} → ${currentGameQ.item.comp} → ${currentGameQ.item.sup}`;
+        speakText(choice);
+      } else {
+        gameStreak = 0;
+        fb.className = 'mt-4 rounded-2xl p-4 text-center text-sm font-bold bg-rose-100 text-rose-800';
+        fb.textContent = `❌ Oops! 正解は「${currentGameQ.correct}」です。`;
+      }
+      document.getElementById('gameScore').textContent = gameScore;
+      document.getElementById('gameStreak').textContent = gameStreak;
+      setTimeout(nextGameQuestion, 1400);
+    }
+
+    function renderFlashcards() {
+      document.getElementById('gameCardsView').innerHTML = ADJECTIVES.map(a => `
+        <div class="glass-card rounded-3xl border border-indigo-100 p-5 shadow-md hover:shadow-lg transition">
+          <div class="flex items-center justify-between">
+            <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700">${a.rule}</span>
+            <button onclick="speakText('${a.pos}, ${a.comp}, ${a.sup}')" class="rounded-full bg-indigo-100 p-2 text-indigo-700 hover:bg-indigo-200" title="Listen to all forms">🔊</button>
+          </div>
+          <h4 class="mt-3 text-2xl font-extrabold text-slate-800">${a.pos}</h4>
+          <p class="text-xs text-slate-500 mb-3">${a.ja}</p>
+          <div class="space-y-1.5 text-sm">
+            <div class="flex justify-between rounded-xl bg-blue-50 px-3 py-1.5">
+              <span class="text-blue-600 font-semibold">比較級</span>
+              <span class="font-bold text-blue-900">${a.comp}</span>
+            </div>
+            <div class="flex justify-between rounded-xl bg-fuchsia-50 px-3 py-1.5">
+              <span class="text-fuchsia-600 font-semibold">最上級</span>
+              <span class="font-bold text-fuchsia-900">${a.sup}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 6. ONLINE EXAM (20 Questions × 5 pts = 100 pts, One Attempt + LocalStorage)
+    // =========================================================================
+    const EXAM_STORAGE_KEY = 'grammar_station_u40_42_exam_v1';
+    const EXAM_QUESTIONS = [
+      { id: 'e1', unit: 'U40', en: 'Harry is ( ___ ) than his father.', ja: 'ハリーは父よりも背が高い。', options: ['tall', 'taller', 'tallest', 'more tall'], answer: 'taller', audio: 'Harry is taller than his father.' },
+      { id: 'e2', unit: 'U40', en: 'This book is ( ___ ) than that one.', ja: 'この本はあの本よりも有名だ。', options: ['famouser', 'more famous', 'most famous', 'famous'], answer: 'more famous', audio: 'This book is more famous than that one.' },
+      { id: 'e3', unit: 'U40', en: 'This bed is ( ___ ) than that one.', ja: 'このベッドはあのベッドよりも大きい。', options: ['biger', 'bigger', 'more big', 'biggest'], answer: 'bigger', audio: 'This bed is bigger than that one.' },
+      { id: 'e4', unit: 'U40', en: 'I got up ( ___ ) than my mother this morning.', ja: '今朝、私は母よりも早く起きた。', options: ['earlyer', 'earlier', 'more early', 'earliest'], answer: 'earlier', audio: 'I got up earlier than my mother this morning.' },
+      { id: 'e5', unit: 'U40', en: 'You should drive a car ( ___ ).', ja: 'もっと注意深く車を運転するべきだ。', options: ['carefullier', 'more carefully', 'most carefully', 'careful'], answer: 'more carefully', audio: 'You should drive a car more carefully.' },
+      { id: 'e6', unit: 'U40', en: 'Mary plays the piano ( ___ ) I.', ja: 'メアリーは私よりも上手にピアノを弾く。', options: ['gooder than', 'better than', 'more well than', 'best than'], answer: 'better than', audio: 'Mary plays the piano better than I.' },
+      { id: 'e7', unit: 'U40', en: 'Tom is ( ___ ) before.', ja: 'トムは以前よりも幸せだ。', options: ['happyer than', 'happier than', 'more happy than', 'happiest than'], answer: 'happier than', audio: 'Tom is happier than before.' },
+      { id: 'e8', unit: 'U41', en: 'Mike is the ( ___ ) of the three.', ja: 'マイクは3人の中で最も年上だ。', options: ['older', 'oldest', 'most old', 'old'], answer: 'oldest', audio: 'Mike is the oldest of the three.' },
+      { id: 'e9', unit: 'U41', en: 'What subject is the ( ___ ) for you?', ja: 'どの教科があなたにとって最も難しいですか。', options: ['difficultest', 'more difficult', 'most difficult', 'difficult'], answer: 'most difficult', audio: 'What subject is the most difficult for you?' },
+      { id: 'e10', unit: 'U41', en: 'Tokyo Skytree is the ( ___ ) tower in Japan.', ja: '東京スカイツリーは日本で最も高いタワーだ。', options: ['higher', 'highest', 'most high', 'high'], answer: 'highest', audio: 'Tokyo Skytree is the highest tower in Japan.' },
+      { id: 'e11', unit: 'U41', en: 'Bob is the ( ___ ) soccer player in our team.', ja: 'ボブは私たちのチームで最も上手なサッカー選手だ。', options: ['goodest', 'better', 'best', 'most good'], answer: 'best', audio: 'Bob is the best soccer player in our team.' },
+      { id: 'e12', unit: 'U41', en: 'Meg is ( ___ ) our class.', ja: 'メグは私たちのクラスで最も親切だ。', options: ['the kindest of', 'the kindest in', 'kindest in', 'kinder in'], answer: 'the kindest in', audio: 'Meg is the kindest in our class.' },
+      { id: 'e13', unit: 'U41', en: "This is ( ___ ) novel I've ever read.", ja: 'これは私が今までに読んだ中で最悪の小説だ。', options: ['the baddest', 'the worse', 'the worst', 'worst'], answer: 'the worst', audio: "This is the worst novel I've ever read." },
+      { id: 'e14', unit: 'U41', en: 'Tokyo is one of the ( ___ ) in Asia.', ja: '東京はアジアで最もにぎやかな都市のひとつだ。', options: ['busiest city', 'busiest cities', 'busy cities', 'more busy cities'], answer: 'busiest cities', audio: 'Tokyo is one of the busiest cities in Asia.' },
+      { id: 'e15', unit: 'U41', en: 'What is the ( ___ ) lake in Europe?', ja: 'ヨーロッパで3番目に大きな湖は何ですか。', options: ['three largest', 'third largest', 'largest third', 'third larger'], answer: 'third largest', audio: 'What is the third largest lake in Europe?' },
+      { id: 'e16', unit: 'U42', en: 'Emma is ( ___ ) Mary.', ja: 'エマはメアリーと同じくらいの年齢だ。', options: ['as old as', 'as older as', 'so older as', 'old as'], answer: 'as old as', audio: 'Emma is as old as Mary.' },
+      { id: 'e17', unit: 'U42', en: 'Tomoko speaks English as ( ___ ) as a native speaker.', ja: 'トモコはネイティブスピーカーと同じくらい上手に英語を話す。', options: ['good', 'well', 'better', 'best'], answer: 'well', audio: 'Tomoko speaks English as well as a native speaker.' },
+      { id: 'e18', unit: 'U42', en: 'My computer is ( ___ ) as his.', ja: '私のコンピュータは彼のコンピュータほど新しくない。', options: ['not as new', 'not newer', 'as not new', 'not new as'], answer: 'not as new', audio: 'My computer is not as new as his.' },
+      { id: 'e19', unit: 'U42', en: 'Do you have as ( ___ ) books as Takumi?', ja: 'あなたはタクミと同じくらいの数の本を持っていますか。', options: ['many', 'much', 'more', 'most'], answer: 'many', audio: 'Do you have as many books as Takumi?' },
+      { id: 'e20', unit: 'U42', en: 'I have as ( ___ ) homework as my brother.', ja: '私は弟と同じくらいの量の宿題がある。', options: ['many', 'much', 'more', 'most'], answer: 'much', audio: 'I have as much homework as my brother.' }
+    ];
+
+    function loadExamState() {
+      const saved = localStorage.getItem(EXAM_STORAGE_KEY);
+      if (saved) {
+        try {
+          const data = JSON.parse(saved);
+          document.getElementById('examGate').classList.add('hidden');
+          document.getElementById('examContent').classList.add('hidden');
+          showExamResults(data);
+        } catch (e) {
+          console.error(e);
+        }
+      }
+    }
+
+    function startExam() {
+      const name = document.getElementById('stuName').value.trim();
+      const cls = document.getElementById('stuClass').value.trim();
+      const num = document.getElementById('stuNumber').value.trim();
+      if (!name || !cls || !num) {
+        showToast('氏名・クラス・出席番号をすべて入力してください。', 'error');
+        return;
+      }
+      document.getElementById('examStudentBanner').textContent = `👤 ${name} ｜ Class: ${cls} ｜ No. ${num}`;
+      document.getElementById('examGate').classList.add('hidden');
+      document.getElementById('examContent').classList.remove('hidden');
+
+      document.getElementById('examQuestionsList').innerHTML = EXAM_QUESTIONS.map((q, idx) => `
+        <div class="glass-card rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+          <div class="flex items-start justify-between gap-3 mb-3">
+            <div>
+              <span class="rounded-lg bg-rose-100 px-2 py-0.5 text-[11px] font-bold text-rose-700">Q${idx + 1} (${q.unit}) ・ 5pts</span>
+              <p class="mt-1 font-bold text-slate-800 text-sm sm:text-base">${q.en}</p>
+              <p class="text-xs text-slate-500 mt-0.5">${q.ja}</p>
+            </div>
+            <button onclick="speakText('${q.audio.replace(/'/g, "\\'")}')" class="shrink-0 rounded-full bg-indigo-50 p-2.5 text-indigo-600 hover:bg-indigo-100" title="Listen">🔊</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            ${q.options.map(opt => `
+              <label class="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm font-semibold text-slate-700 cursor-pointer hover:bg-indigo-50 transition">
+                <input type="radio" name="${q.id}" value="${opt}" class="accent-indigo-600" />
+                <span>${opt}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+      showToast('Exam started! Good luck!', 'info');
+    }
+
+    function submitExam() {
+      const name = document.getElementById('stuName').value.trim();
+      const cls = document.getElementById('stuClass').value.trim();
+      const num = document.getElementById('stuNumber').value.trim();
+      let score = 0;
+      const details = EXAM_QUESTIONS.map(q => {
+        const checked = document.querySelector(`input[name="${q.id}"]:checked`);
+        const userAns = checked ? checked.value : '(未解答)';
+        const isCorrect = userAns === q.answer;
+        if (isCorrect) score += 5;
+        return { ...q, userAns, isCorrect };
+      });
+
+      const payload = {
+        name, cls, num, score,
+        timestamp: new Date().toLocaleString('ja-JP'),
+        details
+      };
+      localStorage.setItem(EXAM_STORAGE_KEY, JSON.stringify(payload));
+      document.getElementById('examContent').classList.add('hidden');
+      showExamResults(payload);
+      showToast(`自己採点完了！ ${score} / 100点`, 'success');
+    }
+
+    function showExamResults(data) {
+      document.getElementById('examResultCard').classList.remove('hidden');
+      document.getElementById('resultScore').textContent = data.score;
+      document.getElementById('resultStudentMeta').textContent = `${data.name} ｜ Class: ${data.cls} ｜ No. ${data.num} ｜ 提出日時: ${data.timestamp}`;
+      document.getElementById('resultTitle').textContent =
+        data.score >= 90 ? 'Outstanding! 🌟 素晴らしい！' :
+        data.score >= 70 ? 'Great Job! 🎉 よくできました！' :
+        'Good Effort! 💪 復習してまた頑張ろう！';
+
+      document.getElementById('examReviewList').innerHTML = data.details.map((d, idx) => `
+        <div class="rounded-2xl border p-3.5 text-sm flex flex-wrap items-center justify-between gap-2 ${d.isCorrect ? 'border-emerald-200 bg-emerald-50/70' : 'border-rose-200 bg-rose-50/70'}">
+          <div>
+            <span class="font-bold">${d.isCorrect ? '⭕' : '❌'} Q${idx + 1}.</span>
+            <span class="font-semibold text-slate-800">${d.en}</span>
+            <div class="text-xs text-slate-600 mt-0.5">
+              あなたの解答: <strong>${d.userAns}</strong>
+              ${!d.isCorrect ? ` ／ 正解: <strong class="text-rose-700">${d.answer}</strong>` : ''}
+            </div>
+          </div>
+          <button onclick="speakText('${d.audio.replace(/'/g, "\\'")}')" class="rounded-full bg-white p-2 text-indigo-600 shadow-sm hover:bg-indigo-100">🔊</button>
+        </div>
+      `).join('');
+    }
+
+    // Teacher Reset Modal Logic
+    function openResetModal() {
+      document.getElementById('teacherPasswordInput').value = '';
+      document.getElementById('resetErrorMsg').classList.add('hidden');
+      const modal = document.getElementById('resetModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function closeResetModal() {
+      const modal = document.getElementById('resetModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    function confirmTeacherReset() {
+      const input = document.getElementById('teacherPasswordInput').value;
+      if (input === 'daithi1975') {
+        localStorage.removeItem(EXAM_STORAGE_KEY);
+        document.getElementById('examResultCard').classList.add('hidden');
+        document.getElementById('examContent').classList.add('hidden');
+        document.getElementById('examGate').classList.remove('hidden');
+        document.getElementById('stuName').value = '';
+        document.getElementById('stuClass').value = '';
+        document.getElementById('stuNumber').value = '';
+        closeResetModal();
+        showToast('Exam has been reset by teacher.', 'info');
+      } else {
+        document.getElementById('resetErrorMsg').classList.remove('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 7. INITIALIZE APP
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderUnit('unit40');
+      renderUnit('unit41');
+      renderUnit('unit42');
+      renderFlashcards();
+      nextGameQuestion();
+      loadExamState();
+    });
+  </script>
+</body>
+</html>
